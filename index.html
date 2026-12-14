@@ -179,6 +179,7 @@
     .fade-shot {
       opacity: 1;
       transform: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .proof-bar {
       background: #fff;
@@ -576,11 +577,11 @@
         var vh = window.innerHeight || 1;
         for (var i = 0; i < shots.length; i++) {
           var rect = shots[i].getBoundingClientRect();
-          var visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
-          var ratio = visible / Math.max(rect.height, 1);
-          var t = Math.max(0, Math.min(1, (ratio - 0.08) / 0.42));
-          shots[i].style.opacity = String(0.15 + t * 0.85);
-          shots[i].style.transform = "translateY(" + ((1 - t) * 18) + "px)";
+          var mid = (rect.top + rect.height / 2) / vh;
+          var dist = Math.abs(mid - 0.46) * 2;
+          var t = 1 - Math.max(0, Math.min(1, (dist - 0.2) / 0.8));
+          shots[i].style.opacity = t.toFixed(3);
+          shots[i].style.transform = "translateY(" + ((1 - t) * 28).toFixed(1) + "px)";
         }
         ticking = false;
       }
