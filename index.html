@@ -6,24 +6,26 @@
   <title>Simple CRM: Smart Gmail CRM & Mail Merge</title>
   <meta
     name="description"
-    content="A privacy-first Gmail CRM and mail merge. Free includes 50 contacts, 10 open opportunities, and 20 live sends a day. Pro is £2.99/month or £24.99/year."
+    content="A privacy-first Gmail CRM and mail merge tool. Free includes 50 contacts, 10 open opportunities, and 20 live sends a day. Pro is £2.99/month or £24.99/year."
   />
   <style>
     :root {
-      --bg: #f7f9fc;
+      --bg: #ffffff;
+      --bg-soft: #f8fbff;
+      --bg-soft-2: #eef6ff;
       --card: #ffffff;
-      --text: #121826;
-      --muted: #5c6b80;
-      --line: #e4ebf5;
-      --primary: #2f9fe8;
-      --primary-dark: #1878b8;
-      --primary-soft: #e8f5fd;
-      --ink: #0e1726;
-      --success: #0f9f6e;
-      --shadow: 0 18px 50px rgba(18, 32, 64, 0.08);
-      --radius: 20px;
+      --text: #0f172a;
+      --muted: #667085;
+      --line: #e6ecf5;
+      --primary: #45b1ff;
+      --primary-dark: #2493e6;
+      --primary-soft: #eaf6ff;
+      --success: #1ea672;
+      --shadow: 0 16px 40px rgba(20, 35, 80, 0.08);
+      --radius: 18px;
       --max: 1120px;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -36,16 +38,16 @@
     a { color: inherit; }
     img { max-width: 100%; display: block; }
     .container {
-      width: min(var(--max), calc(100% - 40px));
+      width: min(var(--max), calc(100% - 32px));
       margin: 0 auto;
     }
     .site-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(247, 249, 252, 0.96);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(228, 235, 245, 0.9);
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
     }
     .nav {
       display: flex;
@@ -60,111 +62,537 @@
       gap: 12px;
       text-decoration: none;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      color: var(--text);
     }
     .brand img {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      color: var(--muted);
+      gap: 20px;
       font-size: 0.95rem;
+      color: var(--muted);
     }
     .nav-links a { text-decoration: none; }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--primary-dark); }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 46px;
-      padding: 0 20px;
+      padding: 0 24px;
       border-radius: 12px;
-      font-weight: 650;
+      font-weight: 700;
       text-decoration: none;
       border: 1px solid transparent;
-      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      transition: 0.2s ease;
+      white-space: nowrap;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      background: var(--ink);
+      background: var(--primary);
       color: #fff;
+      box-shadow: 0 10px 24px rgba(69, 177, 255, 0.24);
     }
-    .btn-primary:hover { background: #1c283b; }
+    .btn-primary:hover { background: var(--primary-dark); }
     .btn-secondary {
       background: #fff;
       color: var(--text);
       border-color: var(--line);
     }
     .hero {
-      padding: 72px 0 28px;
       background:
-        radial-gradient(ellipse at 80% 0%, rgba(47, 159, 232, 0.16), transparent 42%),
-        linear-gradient(180deg, #f7f9fc 0%, #eef3f9 100%);
+        radial-gradient(circle at top right, rgba(69, 177, 255, 0.18), transparent 30%),
+        radial-gradient(circle at top left, rgba(140, 210, 255, 0.16), transparent 26%),
+        linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+      padding: 76px 0 46px;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 42px;
       align-items: center;
     }
     .eyebrow {
       display: inline-flex;
-      margin-bottom: 16px;
-      padding: 6px 12px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
       border-radius: 999px;
       background: #fff;
       border: 1px solid var(--line);
       color: #315a8c;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
     }
     h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2.4rem, 4.4vw, 4.1rem);
-      line-height: 1.02;
-      letter-spacing: -0.045em;
+      margin: 0 0 18px;
+      font-size: clamp(2.2rem, 4vw, 4.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
     }
     .lead {
       margin: 0;
-      max-width: 560px;
       color: var(--muted);
       font-size: 1.08rem;
+      max-width: 640px;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       margin-top: 28px;
     }
     .hero-note, .cta-note {
-      margin: 12px 0 0;
-      color: var(--muted);
+      margin-top: 12px;
       font-size: 0.92rem;
+      color: var(--muted);
     }
     .hero-points {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 18px;
-      margin: 22px 0 0;
+      gap: 14px 24px;
+      margin-top: 24px;
       padding: 0;
       list-style: none;
+      color: var(--text);
       font-size: 0.95rem;
     }
     .hero-points li::before {
-      content: "✓";
+      content: "\2713";
       color: var(--success);
       font-weight: 700;
       margin-right: 8px;
     }
-    .frame {
+    .hero-card, .shot {
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 12px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
-    .frame img { border-radius: 14px; }
+    .shot { padding: 14px; border-radius: 18px; }
+    .hero-card img, .shot img { border-radius: 14px; width: 100%; }
+    .fade-shot {
+      opacity: 1;
+      transform: none;
+    }
+    .proof-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      padding: 24px 0;
+    }
+    .proof-item {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(20, 35, 80, 0.04);
+    }
+    .proof-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.08rem;
+    }
+    .proof-item span { color: var(--muted); font-size: 0.94rem; }
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--bg-soft); }
+    .section-head { max-width: 760px; margin-bottom: 34px; }
+    .section-head h2, .cta-panel h2, .privacy-box h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .section-head p, .privacy-box p, .cta-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+      margin-top: 34px;
+    }
+    .feature-copy h3 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      line-height: 1.15;
+    }
+    .feature-copy p { margin: 0 0 18px; color: var(--muted); }
+    .feature-list { list-style: none; margin: 0; padding: 0; }
+    .feature-list li { margin-bottom: 10px; }
+    .feature-list li::before {
+      content: "\2022";
+      color: var(--primary);
+      font-weight: 900;
+      margin-right: 10px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .step {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 20px rgba(20, 35, 80, 0.04);
+    }
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .step h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .plans {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .plan {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 8px 20px rgba(20, 35, 80, 0.04);
+    }
+    .plan h3 { margin: 0 0 8px; font-size: 1.35rem; }
+    .plan-price {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .plan p { margin: 0 0 16px; color: var(--muted); }
+    .plan ul { margin: 0 0 22px; padding-left: 18px; }
+    .plan li { margin-bottom: 8px; }
+    .plan-pro {
+      background: #102033;
+      color: #fff;
+      border-color: #102033;
+    }
+    .plan-pro p, .plan-pro li { color: #d5e2f0; }
+    .plan-pro .btn-primary { background: #fff; color: #102033; box-shadow: none; }
+    .privacy-box {
+      background: linear-gradient(180deg, #f3f8ff, #eaf3ff);
+      border: 1px solid #dce8f8;
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    .cta-panel {
+      background: linear-gradient(180deg, #f5f8ff, #eef4ff);
+      border: 1px solid #dfe9ff;
+      border-radius: 22px;
+      padding: 34px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .cta-panel p { margin: 0 auto 20px; max-width: 680px; }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    footer {
+      padding: 36px 0 50px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--primary-dark); }
+    code {
+      background: #eef4ff;
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-size: 0.95em;
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .proof-grid, .feature-grid, .steps, .plans { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { text-align: center; padding: 40px 0; }
+      .hero-actions, .hero-points { justify-content: center; }
+      .lead { margin: 0 auto; }
+      .feature-grid-reverse { display: flex; flex-direction: column-reverse; }
+    }
+    @media (max-width: 640px) {
+      .nav { flex-direction: column; padding: 16px 0; gap: 12px; }
+      .section { padding: 62px 0; }
+      h1 { font-size: 2.2rem; }
+      .cta-row { flex-direction: column; }
+      .cta-row .btn, .plan .btn { width: 100%; }
+      .footer-grid { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-shot { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img src="assets/icon128.png" alt="Simple CRM logo">
+        <span>Simple CRM</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#workflow">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/simple-crm-mail-merge-for/foekdejkeoonfmnjhcficfnkphbkpceg">Add to Chrome</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Built for Gmail based outreach and seamless workflows</div>
+        <h1>A simpler CRM and mail merge that lives inside Gmail</h1>
+        <p class="lead">
+          Manage contacts and opportunities directly in your Gmail side panel. Log clean, rule-based Smart Email Summaries to your local CRM and send personalised campaigns using Google Sheets.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/simple-crm-mail-merge-for/foekdejkeoonfmnjhcficfnkphbkpceg">Add to Chrome</a>
+          <a href="#workflow" class="btn btn-secondary">See how it works</a>
+        </div>
+        <p class="hero-note">Free to install: 50 contacts, 10 open opportunities, and 20 live sends a day. Pro is £2.99/month or £24.99/year.</p>
+        <ul class="hero-points">
+          <li>No external backend servers</li>
+          <li>Local Smart Email Summaries</li>
+          <li>Manage your pipeline from your inbox</li>
+        </ul>
+      </div>
+      <div class="hero-card fade-shot">
+        <img src="Screenshot-Contacts.png" alt="Simple CRM running inside Gmail">
+      </div>
+    </div>
+  </section>
+
+  <section class="proof-bar">
+    <div class="container proof-grid">
+      <div class="proof-item">
+        <strong>Gmail-native</strong>
+        <span>Work exactly where your sales conversations happen</span>
+      </div>
+      <div class="proof-item">
+        <strong>Smart Email Summaries</strong>
+        <span>Log concise email notes with one click</span>
+      </div>
+      <div class="proof-item">
+        <strong>Local Privacy</strong>
+        <span>Your deal data stays on your device and your Sheets</span>
+      </div>
+      <div class="proof-item">
+        <strong>Google Integrated</strong>
+        <span>Secure OAuth access to Sheets and Drive</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Built for people who want speed and simplicity</h2>
+        <p>Simple CRM focuses on the core needs of solo founders, recruiters, and consultants: capturing contacts, tracking pipeline, and running efficient outreach.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-copy">
+          <h3>Smart Email Summaries</h3>
+          <p>Stop wasting time with messy copy-pasting. Our local rule-based engine extracts message content for clean, professional CRM notes.</p>
+          <ul class="feature-list">
+            <li>One click email summaries save straight to opportunity notes</li>
+            <li>Detect follow up intent and suggested dates</li>
+            <li>Local processing. Your emails never leave your browser</li>
+          </ul>
+        </div>
+        <div class="shot fade-shot">
+          <img src="Screenshot-Contacts.png" alt="Email logging interface">
+        </div>
+      </div>
+      <div class="feature-grid feature-grid-reverse">
+        <div class="shot fade-shot">
+          <img src="Screenshot-Pipeline.png" alt="Pipeline view inside Simple CRM">
+        </div>
+        <div class="feature-copy">
+          <h3>A pipeline that stays in your flow</h3>
+          <p>Track open, won, and lost deals in a simple side panel. See deal value and overdue actions without ever leaving your active email thread.</p>
+          <ul class="feature-list">
+            <li>Customizable opportunity stages</li>
+            <li>Visual alerts for overdue follow-ups</li>
+            <li>Free includes 10 open opportunities. Won and lost do not count</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-copy">
+          <h3>Personalized Mail Merge</h3>
+          <p>Run bulk campaigns using Google Sheets as your database. Write your template once and send via a secure private bridge.</p>
+          <ul class="feature-list">
+            <li>Use placeholders like <code>&#123;&#123;first_name&#125;&#125;</code></li>
+            <li>A test send before the live campaign. Test sends do not count</li>
+            <li>Free includes 20 live sends a day. Pro removes that limit</li>
+          </ul>
+        </div>
+        <div class="shot fade-shot">
+          <img src="Screenshot-Merge.png" alt="Mail merge interface in Simple CRM">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>From zero to first campaign in minutes</h2>
+        <p>The workflow is designed to be lean so you can close deals instead of managing complex software.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Connect &amp; Authorize</h3>
+          <p>Sign in with Google to securely link your CRM Sheet and Drive storage via the Gmail side panel.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Log &amp; Track</h3>
+          <p>Generate Smart Email Summaries from threads and move deals through your visual pipeline.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Automate Outreach</h3>
+          <p>Launch mail merge campaigns from Google Sheets with automated follow-up reminders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Free to install. Pro when you need more room.</h2>
+        <p>The CRM, pipeline, summaries, and mail merge are included. Pro removes the three limits. Cancel anytime.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="plan-price">£0</p>
+          <p>Use it from Gmail with the limits below.</p>
+          <ul>
+            <li>50 contacts</li>
+            <li>10 open opportunities</li>
+            <li>20 live mail-merge sends a day</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/simple-crm-mail-merge-for/foekdejkeoonfmnjhcficfnkphbkpceg">Add to Chrome</a>
+        </article>
+        <article class="plan plan-pro">
+          <h3>Pro</h3>
+          <p class="plan-price">£2.99/month</p>
+          <p>Or £24.99/year, which saves £10.89. Billed yearly. Cancel anytime.</p>
+          <ul>
+            <li>Unlimited contacts</li>
+            <li>Unlimited open opportunities</li>
+            <li>Unlimited live mail-merge sends</li>
+          </ul>
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/simple-crm-mail-merge-for/foekdejkeoonfmnjhcficfnkphbkpceg">Add to Chrome</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="section section-alt">
+    <div class="container">
+      <div class="privacy-box">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2 style="margin-bottom: 10px;">Privacy-first by design</h2>
+          <p>We do not operate a backend server to store your email content. All Smart Email Summaries are processed locally in your browser. Your CRM records stay in your local extension storage and your personal Google Sheets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-panel">
+        <h2>Try a simpler Gmail CRM workflow</h2>
+        <p>If you want a lightweight way to manage leads, track pipeline, and run personalized outreach without the bulk of a legacy CRM, Simple CRM is built for you.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/simple-crm-mail-merge-for/foekdejkeoonfmnjhcficfnkphbkpceg">Add to Chrome</a>
+          <a href="privacy.html" class="btn btn-secondary">Read privacy policy</a>
+        </div>
+        <p class="cta-note">Free to install, with the limits above. Pro is £2.99/month or £24.99/year. Upgrade inside the extension. Cancel anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© 2026 Simple CRM &amp; Mail Merge for Gmail</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:hello@simple-crm.uk">Support</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var shots = document.querySelectorAll(".fade-shot");
+      if (!shots.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var ticking = false;
+      function place() {
+        var vh = window.innerHeight || 1;
+        for (var i = 0; i < shots.length; i++) {
+          var rect = shots[i].getBoundingClientRect();
+          var visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+          var ratio = visible / Math.max(rect.height, 1);
+          var t = Math.max(0, Math.min(1, (ratio - 0.08) / 0.42));
+          shots[i].style.opacity = String(0.15 + t * 0.85);
+          shots[i].style.transform = "translateY(" + ((1 - t) * 18) + "px)";
+        }
+        ticking = false;
+      }
+      function requestPlace() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(place);
+      }
+      place();
+      window.addEventListener("scroll", requestPlace, { passive: true });
+      window.addEventListener("resize", requestPlace);
+    })();
+  </script>
+</body>
+</html>
