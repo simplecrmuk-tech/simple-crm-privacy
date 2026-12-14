@@ -36,7 +36,7 @@
 
   <h1>Privacy Policy – Simple CRM &amp; Mail Merge for Gmail</h1>
 
-  <p><strong>Last updated:</strong> July 23, 2026</p>
+  <p><strong>Last updated:</strong> 14 December 2026</p>
 
   <p>
     Simple CRM &amp; Mail Merge for Gmail (“the extension”) is a Gmail-native CRM tool designed to help users manage contacts, track sales opportunities, run mail merge campaigns, and optionally sync aggregate team metrics to a shared Google Sheet.
@@ -52,14 +52,16 @@
   <h2>Summary</h2>
   <ul>
     <li><strong>CRM data</strong> (contacts, deals, settings) is stored <strong>locally on your device</strong> unless you export it or use optional Google Sheets features.</li>
-    <li><strong>Gmail content</strong> is read from the <strong>visible Gmail page</strong> in your browser (not the Gmail API) to match senders and optionally build on-device email log summaries.</li>
+    <li><strong>Logging an email</strong> reads the <strong>visible Gmail page</strong> in your browser. That feature does not use the Gmail API.</li>
+    <li><strong>Open and bounce tracking</strong> is off unless you turn it on for a live mail merge. Opens use a tiny image served by your own Apps Script. Bounces are read from bounce notices in your Gmail.</li>
     <li><strong>Google Sheets / Apps Script</strong> are used only when <strong>you connect Google</strong> and use mail merge, campaign sheets, or team reporting.</li>
     <li><strong>We do not sell</strong> your data. CRM and sheet content are <strong>not transmitted to developer-operated servers</strong>.</li>
   </ul>
 
   <h2>1. Data We Access (Google OAuth)</h2>
   <p>
-    When you click <strong>Connect Google</strong> or use a feature that requires sign-in, the extension uses Google OAuth. We do <strong>not</strong> request Gmail API scopes (such as <code>gmail.readonly</code>).
+    When you click <strong>Connect Google</strong> or use a feature that requires sign-in, the extension uses Google OAuth.
+    <strong>Gmail read</strong> (<code>gmail.readonly</code>) is requested only when you turn on open and bounce tracking. It is not used for Log email, and it is not requested for ordinary Connect.
   </p>
 
   <table>
@@ -93,7 +95,13 @@
       <tr>
         <td><strong>Apps Script mail</strong><br><code>.../auth/script.send_mail</code></td>
         <td>
-          Send mail-merge <strong>Test</strong> and <strong>Send LIVE</strong> emails from <strong>your own Gmail account</strong> when you explicitly click those buttons. The extension cannot search, delete, or modify your existing Gmail messages.
+          Send mail-merge <strong>Test</strong> and <strong>Send live</strong> emails from <strong>your own Gmail account</strong> when you explicitly click those buttons. The extension does not delete or modify your existing Gmail messages.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Gmail read</strong><br><code>.../auth/gmail.readonly</code></td>
+        <td>
+          Only when you turn on open and bounce tracking. Your Apps Script reads bounce notices in your Gmail so the campaign sheet can mark a recipient as Bounced. It is not used to log emails, and bounce content is not sent to our servers.
         </td>
       </tr>
     </tbody>
@@ -108,10 +116,10 @@
     The extension provides features inside your Gmail browser tab to help associate active email threads with CRM records.
   </p>
   <ul>
-    <li><strong>Tab-only context:</strong> We do not use Google’s Gmail API to read your inbox. Gmail-related features read only what is rendered in the active, open browser tab when you interact with the extension (sender email, subject, and visible message text).</li>
-    <li><strong>User-initiated only:</strong> Email summaries are created when you take an action (for example, “Log email”). We do not scan your inbox in the background.</li>
+    <li><strong>Tab-only context:</strong> Log email does not use Google’s Gmail API. It reads only what is rendered in the active, open browser tab when you interact with the extension (sender email, subject, and visible message text).</li>
+    <li><strong>User-initiated only:</strong> Email summaries are created when you take an action (for example, “Log email”). We do not scan your inbox in the background for this feature.</li>
     <li><strong>Local processing:</strong> The “Log email” feature uses rule-based logic to strip signatures and disclaimers to create concise notes. <strong>This processing is performed locally within your browser; email content is never transmitted to our servers or third-party AI APIs.</strong></li>
-    <li><strong>Intent detection:</strong> The extension may scan the active thread for keywords (e.g., “meeting”) or time-based phrases (e.g., “next week”) to suggest follow-up actions. This analysis happens entirely on your device.</li>
+    <li><strong>Follow-up suggestions:</strong> The extension may read the open message for a request to meet or send something, and for a date, to suggest a next action. This analysis happens entirely on your device.</li>
     <li><strong>Reminders:</strong> If you enable reminders, optional desktop notifications may show opportunity names and due dates. They do not include email body content.</li>
   </ul>
 
@@ -131,25 +139,33 @@
     Simple CRM's use and transfer to any other app of information received from Google APIs will adhere to the
     <strong><a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a></strong>,
     including the Limited Use requirements. We do <strong>NOT</strong> use user data for advertising, data brokering, creditworthiness, or training AI models.
+    Gmail read access is used only to update bounce status on a campaign sheet you control.
   </p>
 
   <h2>5. Data Storage</h2>
   <ul>
     <li><strong>Local device storage:</strong> Your primary CRM data — contacts, opportunities, pipeline stages, settings, onboarding progress, entitlement state, and duplicate-protection hashes — is stored in <code>chrome.storage.local</code> on your device. Brief Gmail context (such as sender email and subject) may be held in <code>chrome.storage.session</code> while you use Gmail.</li>
-    <li><strong>Google Sheets:</strong> Mail merge campaign sheets and optional team report sheets are stored in Google Sheets under your Google account. Contacts and opportunities are not automatically copied to Sheets unless you add recipients to a campaign sheet, export data, or sync team reporting metrics.</li>
+    <li><strong>Google Sheets:</strong> Mail merge campaign sheets and optional team report sheets are stored in Google Sheets under your Google account. Contacts and opportunities are not automatically copied to Sheets unless you add recipients to a campaign sheet, export data, or sync team reporting metrics. If you turn tracking on, the campaign sheet also stores Unopened, Opened, or Bounced for each live recipient.</li>
   </ul>
 
   <h2>6. Mail Merge</h2>
   <p>
     Mail merge uses Google Sheets for campaign data and Google Apps Script to send email from your own Gmail account. Test and live sends are only initiated when you explicitly click the corresponding buttons (with confirmation for live sends). The extension does <strong>not</strong> perform automated background sending.
   </p>
+  <p>
+    <strong>Open and bounce tracking</strong> is off unless you turn it on. Test sends are never tracked. When tracking is on for a live send:
+  </p>
+  <ul>
+    <li>The email can include a 1-pixel image whose address is your own Apps Script web app. If the recipient’s mail app loads that image, the script updates that row from Unopened to Opened. No third-party analytics service receives this request.</li>
+    <li>Your Apps Script may read bounce notices in your Gmail and mark that row Bounced. The notice is used only for that status. It is not stored on our servers.</li>
+  </ul>
 
   <h2>7. Data Sharing &amp; Third Parties</h2>
   <p>
     CRM and spreadsheet content is not sent to developer-operated servers. Information is only exchanged over encrypted HTTPS connections with:
   </p>
   <ul>
-    <li><strong>Google APIs</strong> — when you explicitly use Google Sheets, Drive, Apps Script, or account identity features</li>
+    <li><strong>Google APIs</strong> — when you explicitly use Google Sheets, Drive, Apps Script, Gmail read for optional bounce checks, or account identity features</li>
     <li><strong>ExtensionPay / Stripe</strong> — for optional Pro subscription management only</li>
   </ul>
   <p>We do not sell or rent personal data.</p>
@@ -169,7 +185,7 @@
   <ul>
     <li>Personally identifiable information (e.g. contact and account email fields you enter or sync)</li>
     <li>Financial and payment information (via ExtensionPay for optional Pro subscription)</li>
-    <li>Personal communications (Gmail thread context you view; emails you send via mail merge)</li>
+    <li>Personal communications (Gmail thread context you view; emails you send via mail merge; bounce notices read only if you turn tracking on)</li>
     <li>Website content (Gmail page content read in-browser for CRM context)</li>
   </ul>
   <p>
